@@ -58,4 +58,19 @@ describe('clearAllPersistentFormElements', () => {
     expect(adapter.get(createPersistenceKey('b'))).toBeNull();
     expect(adapter.get('other')).toBe('keep me');
   });
+
+  test('It clears only keys with the custom keyPrefix of the adapter.', () => {
+    const adapter = new FakePersistenceAdapter();
+    adapter.keyPrefix = 'my-app';
+
+    adapter.set(createPersistenceKey('a', 'my-app'), '');
+    adapter.set(createPersistenceKey('b'), 'default prefix');
+    adapter.set('my-app-other:c', 'similar prefix');
+
+    clearAllPersistentFormElements(adapter);
+
+    expect(adapter.get(createPersistenceKey('a', 'my-app'))).toBeNull();
+    expect(adapter.get(createPersistenceKey('b'))).toBe('default prefix');
+    expect(adapter.get('my-app-other:c')).toBe('similar prefix');
+  });
 });

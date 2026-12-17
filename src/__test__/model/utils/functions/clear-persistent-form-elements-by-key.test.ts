@@ -69,4 +69,17 @@ describe('clearPersistentFormElementsByKey', () => {
 
     sessionStorage.removeItem(createPersistenceKey('a'));
   });
+
+  test('It uses the keyPrefix of the adapter to determine which keys to clear.', () => {
+    const adapter = new FakePersistenceAdapter();
+    adapter.keyPrefix = 'my-app';
+
+    adapter.set(createPersistenceKey('a', 'my-app'), '');
+    adapter.set(createPersistenceKey('a'), 'default prefix');
+
+    clearPersistentFormElementsByKey(['a'], adapter);
+
+    expect(adapter.get(createPersistenceKey('a', 'my-app'))).toBeNull();
+    expect(adapter.get(createPersistenceKey('a'))).toBe('default prefix');
+  });
 });

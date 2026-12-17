@@ -8,6 +8,6 @@ export function clearPersistentFormElementsByKey(
 ): void {
   const adapter = persistenceAdapter ?? new SessionStoragePersistenceAdapter();
   for (const key of keys) {
-    adapter.remove(createPersistenceKey(key));
+    adapter.remove(createPersistenceKey(key, adapter.keyPrefix));
   }
 }

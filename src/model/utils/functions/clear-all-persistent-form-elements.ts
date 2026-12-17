@@ -6,9 +6,10 @@ export function clearAllPersistentFormElements(
   persistenceAdapter?: PersistenceAdapter,
 ): void {
   const adapter = persistenceAdapter ?? new SessionStoragePersistenceAdapter();
+  const prefix = `${adapter.keyPrefix ?? PERSISTENCE_KEY_PREFIX}:`;
   const keys = adapter.keys();
   for (const key of keys) {
-    if (key.startsWith(PERSISTENCE_KEY_PREFIX)) {
+    if (key.startsWith(prefix)) {
       adapter.remove(key);
     }
   }

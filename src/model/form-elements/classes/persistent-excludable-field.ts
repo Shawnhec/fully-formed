@@ -30,7 +30,7 @@ export class PersistentExcludableField<
     let defaultValue = params.defaultValue;
     let excludeByDefault = params.excludeByDefault;
 
-    const key = createPersistenceKey(params.key);
+    const key = createPersistenceKey(params.key, adapter.keyPrefix);
 
     const storedState = adapter.get(key);
 

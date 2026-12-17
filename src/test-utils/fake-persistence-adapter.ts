@@ -1,6 +1,7 @@
 import type { PersistenceAdapter } from '../model';
 
 export class FakePersistenceAdapter implements PersistenceAdapter {
+  public keyPrefix?: string;
   store = new Map<string, string>();
 
   get(key: string): string | null {

@@ -31,7 +31,7 @@ export class PersistentControlledExcludableField<
     const adapter =
       params.persistenceAdapter ?? new SessionStoragePersistenceAdapter();
     let initFn = params.initFn;
-    const key = createPersistenceKey(params.key);
+    const key = createPersistenceKey(params.key, adapter.keyPrefix);
 
     const storedState = adapter.get(key);
 

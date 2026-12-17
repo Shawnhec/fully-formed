@@ -642,6 +642,19 @@ class MyTemplate extends PersistentExcludableSubFormTemplate {
 
 If no adapter is provided, the default `SessionStoragePersistenceAdapter` (also exported by the library) is used. A persistent excludable sub-form's adapter applies only to the sub-form itself (its `exclude` property); it is not inherited by the persistent fields within it, so each of those fields must be given its own `persistenceAdapter` if you do not want it to use the default. Please note that adapters are currently synchronous, so storage mechanisms with asynchronous APIs (such as React Native's `AsyncStorage`) cannot be used directly.
 
+#### Customizing the Key Prefix
+
+Every persistent form element is stored under its `key`, prefixed with `ff-persistent-form-element:`. This prefix is what allows `clearAllPersistentFormElements` to remove only persistent form element data and leave other data in the same storage untouched. If you would like to use a different prefix (for example, to avoid collisions when several applications share the same storage), add an optional `keyPrefix` property to your adapter:
+
+```
+class LocalStoragePersistenceAdapter implements PersistenceAdapter {
+  public keyPrefix = 'my-app';
+  // get, set, remove and keys as above
+}
+```
+
+Persistent form elements, `clearAllPersistentFormElements` and `clearPersistentFormElementsByKey` all read the prefix from the adapter they are given, so be sure to pass the same adapter (or one with the same `keyPrefix`) when clearing as when creating. Changing the prefix means previously stored values under the old prefix will no longer be found.
+
 #### Bridging Asynchronous Storage
 
 Persistent form elements read their stored value synchronously when they are constructed. To use an asynchronous storage mechanism, you can wrap it in a synchronous adapter that serves reads from an in-memory cache. Load the stored data into the cache before creating any persistent form elements, and write changes through to the underlying storage in the background:

@@ -14,6 +14,12 @@ import { PersistenceAdapter } from '../../shared';
  */
 export class SessionStoragePersistenceAdapter implements PersistenceAdapter {
   /**
+   * An optional custom prefix for persistent form element keys. See
+   * {@link PersistenceAdapter.keyPrefix}.
+   */
+  public keyPrefix?: string;
+
+  /**
    * @returns The keys in session storage, or an empty array if `window` is
    * undefined.
    */

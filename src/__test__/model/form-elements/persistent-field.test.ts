@@ -52,6 +52,34 @@ describe('PersistentField', () => {
     expect(sessionStorage.getItem(createPersistenceKey(key))).toBeNull();
   });
 
+  test(`If the custom persistence adapter has a keyPrefix, it is used to read
+  and write the field's value.`, () => {
+    const adapter = new FakePersistenceAdapter();
+    adapter.keyPrefix = 'my-app';
+    const key = 'firstName';
+
+    adapter.set(
+      createPersistenceKey(key, 'my-app'),
+      JSON.stringify({ value: 'John' }),
+    );
+
+    const field = new PersistentField({
+      name: 'firstName',
+      key,
+      defaultValue: '',
+      persistenceAdapter: adapter,
+    });
+
+    expect(field.state.value).toBe('John');
+
+    field.setValue('Jane');
+
+    expect(
+      JSON.parse(adapter.get(createPersistenceKey(key, 'my-app'))!).value,
+    ).toBe('Jane');
+    expect(adapter.get(createPersistenceKey(key))).toBeNull();
+  });
+
   test(`If its state has not yet been stored in session storage, its value 
   property is set to the default.`, () => {
     const field = new PersistentField({
